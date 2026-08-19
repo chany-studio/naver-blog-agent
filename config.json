@@ -1,0 +1,12 @@
+{
+  "targetBlogId": "etrestudio",
+  "collectChannelId": "papajuns2025",
+  "styleBlogId": "info-factory",
+  "brandName": "1분 10년",
+  "greeting": "안녕하세요. 1분 10년 입니다.",
+  "copyright": "© 1분 10년",
+  "disclaimer": "※ 본 콘텐츠는 정보 제공 목적이며, 의료 진단·치료를 대체하지 않습니다",
+  "dailyPostCount": 5,
+  "saveMode": "draft-only",
+  "postProfileDir": "profile-post"
+}

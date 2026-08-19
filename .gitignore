@@ -1,0 +1,12 @@
+# 절대 커밋 금지 — 네이버 세션 쿠키가 들어있음
+profile/
+profile-post/
+
+# 개인 수집 데이터·원고
+data/
+drafts/
+
+# Node
+node_modules/
+package-lock.json
+dev/
