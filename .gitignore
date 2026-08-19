@@ -10,3 +10,4 @@ drafts/
 node_modules/
 package-lock.json
 dev/
+config.json

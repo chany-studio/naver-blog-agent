@@ -19,7 +19,13 @@ npm install
 
 ## 본인 설정 (2가지)
 
-### 1. config.json 수정
+### 1. config.json 생성
+
+```bash
+cp config.example.json config.json
+```
+
+그리고 `config.json`을 열어 두 값만 본인 것으로 수정:
 
 ```json
 {
@@ -28,6 +34,8 @@ npm install
   ...나머지는 그대로...
 }
 ```
+
+`config.json`은 개인 파일이라 git에 올라가지 않습니다 — 마음껏 수정하세요.
 
 ### 2. 네이버 로그인 (최초 1회씩, 총 2번)
 
