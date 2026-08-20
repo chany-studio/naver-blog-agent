@@ -46,7 +46,7 @@ exit /b 1
 
 :NPMINSTALL
 echo.
-echo 필요한 파일을 내려받는 중입니다. 1~3분 걸립니다. 창을 닫지 마세요...
+echo 필요한 파일을 내려받는 중입니다. 3~10분 걸립니다. 인터넷 속도에 따라 더 걸릴 수 있습니다. 창을 닫지 마세요...
 echo.
 call npm install --silent
 if errorlevel 1 goto NPMFAIL
