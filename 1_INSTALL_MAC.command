@@ -67,12 +67,12 @@ if [ "$NEED_CONFIG" = "1" ]; then
   echo "  1. config.json 파일을 열어서 본인 블로그 주소를 넣으세요."
   echo "     (지금 자동으로 열어 드립니다)"
   echo ""
-  echo "  2. 그 다음 '블로그로그인.command' 를 더블클릭하세요."
+  echo "  2. 그 다음 '2_LOGIN_MAC.command' 를 더블클릭하세요."
   echo ""
   sleep 2
   open -e config.json
 else
-  echo "▶ '블로그로그인.command' 를 더블클릭해 로그인하세요."
+  echo "▶ '2_LOGIN_MAC.command' 를 더블클릭해 로그인하세요."
   echo ""
 fi
 
