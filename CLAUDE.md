@@ -1,7 +1,7 @@
 # 네이버 블로그 포스팅 자동화 에이전트
 
 "1분 10년" 컨셉(아들 화자, 50~70대 부모님 건강) 네이버 블로그 자동화 프로젝트.
-최상위 기준은 `지침/블로그_운영지침.md`이며, 지침과 이 문서가 충돌하면 지침을 따른다.
+최상위 기준은 `guideline/guideline.md`이며, 지침과 이 문서가 충돌하면 지침을 따른다.
 
 ## `시작` 명령 (지침 §10)
 
@@ -32,4 +32,4 @@
 - `login_post_profile.js` — 발행용 프로필 최초 로그인
 - `agents/planner.md`, `agents/writer.md`, `agents/auditor.md` — 파트장 지시서
 - `config.json` — 블로그 ID·브랜드 문구 (팀원별로 수정)
-- `지침/블로그_운영지침.md` — 운영지침 원문
+- `guideline/guideline.md` — 운영지침 원문
