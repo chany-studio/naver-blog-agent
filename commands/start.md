@@ -10,7 +10,7 @@ description: 오늘 글 5개 자동 생성 — 수집·기획·집필·교차검
 
 `Skill("naver-blog-guideline")`을 먼저 호출해 운영지침 전문을 읽는다. 이전 대화의 기억이나 축약본으로 시작하지 않는다.
 
-작업 폴더에 `config.json`이 없으면 여기서 멈추고 `/naver-blog:setup`을 먼저 돌리라고 안내한다.
+작업 폴더에 `config.json`이 없으면 여기서 멈추고 `/naver-blog-agent:setup`을 먼저 돌리라고 안내한다.
 
 ## 절대 규칙
 

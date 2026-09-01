@@ -31,7 +31,7 @@ Claude Code 안에서 마켓플레이스를 추가하고 플러그인을 설치�
 설치가 끝나면 최초 1회 준비를 돌립니다.
 
 ```
-/naver-blog:setup
+/naver-blog-agent:setup
 ```
 
 이 명령이 알아서 해 주는 것:
@@ -43,13 +43,13 @@ Claude Code 안에서 마켓플레이스를 추가하고 플러그인을 설치�
 ### 매일 쓰는 법
 
 ```
-/naver-blog:start
+/naver-blog-agent:start
 ```
 
 주제를 정해두셨다면 뒤에 붙이면 됩니다.
 
 ```
-/naver-blog:start 당뇨약
+/naver-blog-agent:start 당뇨약
 ```
 
 ---

@@ -6,6 +6,19 @@
 >
 > 이 문서는 **설치를 이미 마친 분**을 위한 매일 사용법입니다.
 
+## 플러그인으로 설치하셨다면
+
+Claude Code를 열고 아래 명령만 쓰시면 됩니다. 아래의 `.bat`/`.command` 안내는 폴더를 통째로 받아 쓰는 분들을 위한 것입니다.
+
+| 하고 싶은 것 | 명령 |
+|---|---|
+| 최초 1회 준비 | `/naver-blog-agent:setup` |
+| 오늘 글 5개 만들기 | `/naver-blog-agent:start` |
+| 주제를 정해두고 만들기 | `/naver-blog-agent:start 당뇨약` |
+| 자료만 모으기 | `/naver-blog-agent:collect` |
+
+---
+
 ## 이 도구는 Claude Code 안에서 움직입니다
 
 혼자서는 실행되지 않습니다. 반드시 **Claude Code를 먼저 실행**하고, 이 폴더를 연 상태에서 사용합니다.

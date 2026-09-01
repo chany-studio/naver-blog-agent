@@ -46,4 +46,4 @@ NAVER_BLOG_DIR="$(pwd)" node "${CLAUDE_PLUGIN_ROOT}/login_post_profile.js"
 
 ## 5. 완료 보고
 
-준비된 항목과 다음에 할 일(`/naver-blog:start`)을 알려준다.
+준비된 항목과 다음에 할 일(`/naver-blog-agent:start`)을 알려준다.

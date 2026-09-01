@@ -1,6 +1,6 @@
 ---
 name: blog-writer
-description: 네이버 블로그 집필자. 배정표에서 받은 주제 1건으로 원고 JSON 1개를 완성한다. 유형별 정보·주관 비율, 말버릇 반영, 제목 후보 7개 채점을 수행한다. /naver-blog:start 파이프라인의 3단계에서 5명이 병렬로 실행된다. 검수는 하지 않는다.
+description: 네이버 블로그 집필자. 배정표에서 받은 주제 1건으로 원고 JSON 1개를 완성한다. 유형별 정보·주관 비율, 말버릇 반영, 제목 후보 7개 채점을 수행한다. /naver-blog-agent:start 파이프라인의 3단계에서 5명이 병렬로 실행된다. 검수는 하지 않는다.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebSearch, WebFetch
 model: opus
 ---

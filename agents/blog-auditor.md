@@ -1,6 +1,6 @@
 ---
 name: blog-auditor
-description: 네이버 블로그 회의적 검수자. 원고 JSON 1개를 27개 항목(구조·유형·제목·말투·내용)으로 독립 검증하고 PASS/FAIL 판정을 낸다. 원고를 직접 고치지 않는다. /naver-blog:start 파이프라인의 4단계에서 5명이 병렬로 실행되며, 집필자와 교차 배정된다.
+description: 네이버 블로그 회의적 검수자. 원고 JSON 1개를 27개 항목(구조·유형·제목·말투·내용)으로 독립 검증하고 PASS/FAIL 판정을 낸다. 원고를 직접 고치지 않는다. /naver-blog-agent:start 파이프라인의 4단계에서 5명이 병렬로 실행되며, 집필자와 교차 배정된다.
 tools: Read, Bash, Grep, Glob, WebSearch, WebFetch
 model: opus
 ---

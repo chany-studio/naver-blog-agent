@@ -1,6 +1,6 @@
 ---
 name: blog-planner
-description: 네이버 블로그 기획 파트장. 하루 5개 글의 유형 배분(홈판형·검색형·이슈성), 주제 선정, 메인·서브 키워드 확정, 제목 형식 배정, 중복 검사를 수행하고 배정표(assignment.json)를 만든다. /naver-blog:start 파이프라인의 2단계에서 단독으로 실행된다. 집필과 검수는 하지 않는다.
+description: 네이버 블로그 기획 파트장. 하루 5개 글의 유형 배분(홈판형·검색형·이슈성), 주제 선정, 메인·서브 키워드 확정, 제목 형식 배정, 중복 검사를 수행하고 배정표(assignment.json)를 만든다. /naver-blog-agent:start 파이프라인의 2단계에서 단독으로 실행된다. 집필과 검수는 하지 않는다.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebSearch, WebFetch
 model: opus
 ---

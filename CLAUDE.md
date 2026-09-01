@@ -47,7 +47,7 @@
 - `write_post.js` — 스마트에디터 자동 입력 + 임시저장 (원고 JSON 형식은 파일 상단 주석)
 - `login_post_profile.js` — 발행용 프로필 최초 로그인
 - `agents/blog-planner.md`, `agents/blog-writer.md`, `agents/blog-auditor.md` — 서브에이전트 정의
-- `commands/` — 슬래시 명령 (`/naver-blog:start`, `:setup`, `:collect`)
+- `commands/` — 슬래시 명령 (`/naver-blog-agent:start`, `:setup`, `:collect`)
 - `.claude-plugin/` — 플러그인 매니페스트
 - `config.json` — 블로그 ID·브랜드 문구·유형 배분(`postTypeMix`)·말버릇(`voiceHabits`) (팀원별로 수정)
 - `skills/naver-blog-guideline/` — 운영지침 스킬 (`SKILL.md` 진입점 + `guideline.md` 전문)
