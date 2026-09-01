@@ -8,14 +8,15 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const BLOG_ID = 'etrestudio'; // 로그인 계정(***) 소유 채널
-const PROFILE_DIR = path.join(__dirname, 'profile');
-const DATA_DIR = path.join(__dirname, 'data');
+const { DATA_DIR, projectPath, ensureDirs, loadConfig, requireField } = require('./lib/paths');
+const config = loadConfig();
+const BLOG_ID = requireField(config, 'collectChannelId'); // 크리에이터 어드바이저 채널
+const PROFILE_DIR = projectPath('profile');
 const today = new Date().toISOString().slice(0, 10);
 const OUT = (name) => path.join(DATA_DIR, `${name}-${today}`);
 
 (async () => {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
+  ensureDirs();
   const context = await chromium.launchPersistentContext(PROFILE_DIR, {
     channel: 'chrome',
     headless: false,

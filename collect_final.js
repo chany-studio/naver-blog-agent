@@ -2,13 +2,16 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const DATA_DIR = path.join(__dirname, 'data');
+const { DATA_DIR, projectPath, ensureDirs, loadConfig, requireField } = require('./lib/paths');
+const config = loadConfig();
+const CHANNEL_ID = requireField(config, 'collectChannelId');
+ensureDirs();
 const today = new Date().toISOString().slice(0, 10);
 // 지침 관련 주제: 건강·의학 중심 + 요리·레시피(음식 반전 소재)
 const TARGET_CATEGORIES = ['건강·의학', '요리·레시피'];
 
 (async () => {
-  const context = await chromium.launchPersistentContext(path.join(__dirname, 'profile'), {
+  const context = await chromium.launchPersistentContext(projectPath('profile'), {
     channel: 'chrome', headless: false,
     viewport: { width: 1440, height: 1000 },
     args: ['--disable-blink-features=AutomationControlled'],
@@ -38,7 +41,7 @@ const TARGET_CATEGORIES = ['건강·의학', '요리·레시피'];
   });
 
   console.log('[1] 접속 (관심주제 로컬 교체: ' + TARGET_CATEGORIES.join(', ') + ')...');
-  await page.goto('https://creator-advisor.naver.com/naver_blog/papajuns2025/trends', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.goto(`https://creator-advisor.naver.com/naver_blog/${CHANNEL_ID}/trends`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(8000);
 
   const text = await page.evaluate(() => document.body.innerText);

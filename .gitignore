@@ -2,9 +2,11 @@
 profile/
 profile-post/
 
-# 개인 수집 데이터·원고
-data/
-drafts/
+# 개인 수집 데이터·원고 (디렉터리는 유지, 내용물만 제외)
+data/*
+!data/.gitkeep
+drafts/*
+!drafts/.gitkeep
 
 # Node
 node_modules/

@@ -25,7 +25,8 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json')));
+const { DATA_DIR, projectPath, ensureDirs, loadConfig } = require('./lib/paths');
+const config = loadConfig();
 const draftFile = process.argv[2];
 const DO_SAVE = process.argv.includes('--save');
 
@@ -35,7 +36,8 @@ const BLOG_ID = config.targetBlogId;
 if (BLOG_ID.startsWith('CHANGE_ME')) { console.error('config.json의 targetBlogId를 설정하세요.'); process.exit(1); }
 
 (async () => {
-  const context = await chromium.launchPersistentContext(path.join(__dirname, config.postProfileDir || 'profile'), {
+  ensureDirs();
+  const context = await chromium.launchPersistentContext(projectPath(config.postProfileDir || 'profile'), {
     channel: 'chrome', headless: false,
     viewport: { width: 1600, height: 1000 },
     args: ['--disable-blink-features=AutomationControlled'],
@@ -162,9 +164,9 @@ if (BLOG_ID.startsWith('CHANGE_ME')) { console.error('config.json의 targetBlogI
     return comps;
   }).catch(() => []);
   const shotName = `editor-result-${path.basename(draftFile, '.json')}.png`;
-  await page.screenshot({ path: path.join(__dirname, 'data', shotName), fullPage: true }).catch(() => {});
+  await page.screenshot({ path: path.join(DATA_DIR, shotName), fullPage: true }).catch(() => {});
   fs.writeFileSync(
-    path.join(__dirname, 'data', `editor-verify-${path.basename(draftFile, '.json')}.json`),
+    path.join(DATA_DIR, `editor-verify-${path.basename(draftFile, '.json')}.json`),
     JSON.stringify(verify, null, 2)
   );
   console.log(`[검증] 컴포넌트 ${verify.length}개, 스크린샷 data/${shotName}`);

@@ -1,70 +1,120 @@
-# 팀원 설치 가이드
+# 설치 가이드
 
-네이버 블로그 포스팅 자동화 에이전트를 본인 PC에 설치하는 방법입니다. (Mac 기준, 약 10분)
+두 가지 방법이 있습니다. **플러그인 설치가 더 간단합니다.**
 
-## 사전 준비물
+---
+
+## 방법 1 — Claude Code 플러그인 (권장)
+
+### 사전 준비물
 
 1. **Claude Code** — https://claude.com/claude-code (구독 계정 필요)
 2. **Node.js 18 이상** — https://nodejs.org
-3. **Google Chrome** 설치되어 있을 것
+3. **Google Chrome**
 4. **본인 네이버 계정** — 발행할 블로그가 연결된 계정
 
-## 설치
+### 설치
+
+블로그 작업용 폴더를 하나 만들고 그 안에서 Claude Code를 엽니다.
 
 ```bash
-git clone <저장소 주소> ~/naver-blog-agent
-cd ~/naver-blog-agent
-npm install
+mkdir ~/my-blog && cd ~/my-blog && claude
 ```
 
-## 본인 설정 (2가지)
+Claude Code 안에서 마켓플레이스를 추가하고 플러그인을 설치합니다.
 
-### 1. config.json 생성
+```
+/plugin marketplace add junphoto1008-tech/naver-blog-agent
+/plugin install naver-blog-agent
+```
+
+설치가 끝나면 최초 1회 준비를 돌립니다.
+
+```
+/naver-blog:setup
+```
+
+이 명령이 알아서 해 주는 것:
+
+- Playwright와 Chromium 설치
+- `config.json` 생성 (블로그 ID를 물어봅니다)
+- 네이버 로그인 창 띄우기 — **로그인은 직접 하셔야 합니다**
+
+### 매일 쓰는 법
+
+```
+/naver-blog:start
+```
+
+주제를 정해두셨다면 뒤에 붙이면 됩니다.
+
+```
+/naver-blog:start 당뇨약
+```
+
+---
+
+## 방법 2 — 저장소 직접 내려받기
+
+플러그인을 쓰지 않고 폴더를 통째로 받아 쓰는 방식입니다. 비개발자 팀원용 실행 파일(`1_INSTALL`, `2_LOGIN`, `3_START`)이 들어 있습니다.
+
+```bash
+git clone https://github.com/junphoto1008-tech/naver-blog-agent.git ~/naver-blog-agent
+cd ~/naver-blog-agent
+npm install
+npx playwright install chromium
+```
+
+### 본인 설정
 
 ```bash
 cp config.example.json config.json
 ```
 
-그리고 `config.json`을 열어 두 값만 본인 것으로 수정:
+`config.json`을 열어 본인 값으로 고칩니다.
 
-```json
-{
-  "targetBlogId": "본인_블로그_ID",        ← 발행할 블로그 (blog.naver.com/여기부분)
-  "collectChannelId": "본인_채널_ID",      ← 크리에이터 어드바이저 채널 (보통 블로그 ID와 동일)
-  ...나머지는 그대로...
-}
-```
+| 항목 | 설명 |
+|---|---|
+| `targetBlogId` | 글을 저장할 블로그 ID (`blog.naver.com/여기부분`) |
+| `collectChannelId` | 크리에이터 어드바이저 채널 ID (보통 블로그 ID와 같음) |
+| `styleBlogId` | 말투를 학습할 참고 블로그 ID |
+| `postTypeMix` | 하루 글 유형 배분 (기본 홈판형 3 · 검색형 1 · 이슈성 1) |
+| `voiceHabits` | 자주 쓰는 말버릇 — 글에 개인 특색을 넣는 데 씁니다 |
 
-`config.json`은 개인 파일이라 git에 올라가지 않습니다 — 마음껏 수정하세요.
+`config.json`은 개인 파일이라 git에 올라가지 않습니다. 마음껏 고치세요.
 
-### 2. 네이버 로그인 (최초 1회씩, 총 2번)
+### 네이버 로그인 (최초 1회)
 
 ```bash
-# 발행용 프로필 로그인 — 창이 뜨면 본인 계정으로 로그인
 node login_post_profile.js
 ```
 
 - 로그인 창에서 **"로그인 상태 유지" 반드시 체크** (안 하면 매번 다시 로그인)
-- 수집용 프로필은 처음 `시작` 실행 때 로그인 창이 뜨면 그때 로그인하면 됩니다
-- ⚠️ 비밀번호를 파일이나 채팅에 절대 남기지 마세요. 항상 창에서 직접 입력합니다.
+- 비밀번호를 파일이나 채팅에 절대 남기지 마세요. 항상 창에서 직접 입력합니다.
 
-## 사용법
-
-프로젝트 폴더에서 Claude Code를 열고:
+### 사용법
 
 ```bash
 cd ~/naver-blog-agent && claude
 ```
 
-그리고 `시작` 이라고 입력하면 끝입니다. 파이프라인이 자동으로:
+그리고 `시작` 이라고 입력합니다. 주제를 정했으면 `시작 당뇨약`처럼 씁니다.
 
-트렌드 수집 → 주제 5개 선정 → 집필 5명 병렬 → 교차 검수(FAIL은 자동 반려·수정) → 블로그 임시저장
+---
 
-까지 진행합니다. **발행은 자동으로 하지 않습니다** — 임시저장 목록에서 확인 후 직접 발행하세요.
+## 파이프라인
+
+```
+수집 → 유형 배분(홈판형 3·검색형 1·이슈성 1) → 주제 5개 선정
+     → 집필 5명 병렬 → 교차 검수(FAIL 자동 반려·수정)
+     → 제목 형식 분산 검사 → 블로그 임시저장
+```
+
+**발행은 자동으로 하지 않습니다.** 임시저장 목록에서 확인 후 직접 발행하세요.
 
 ## 주의사항
 
-- `profile/`, `profile-post/` 폴더에는 본인 네이버 로그인 세션이 들어 있습니다. **절대 다른 사람에게 보내거나 커밋하지 마세요.** (.gitignore에 이미 등록됨)
+- `profile/`, `profile-post/` 폴더에는 본인 네이버 로그인 세션이 들어 있습니다. **절대 다른 사람에게 보내거나 커밋하지 마세요.** (`.gitignore`에 이미 등록됨)
 - 실행 중 Chrome 창이 여러 번 뜨고 자동으로 움직입니다 — 닫지 말고 두세요.
-- 로그인이 풀리면 스크립트가 로그인 창을 띄우고 기다립니다. 로그인만 해주면 이어서 진행됩니다.
-- 같은 블로그에 여러 명이 동시에 `시작`을 돌리면 임시저장이 섞입니다. 블로그당 1명씩 운영하세요.
+- 로그인이 풀리면 스크립트가 로그인 창을 띄우고 기다립니다. 로그인만 해 주면 이어서 진행됩니다.
+- 같은 블로그에 여러 명이 동시에 돌리면 임시저장이 섞입니다. 블로그당 1명씩 운영하세요.

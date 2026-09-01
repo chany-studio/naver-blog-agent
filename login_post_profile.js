@@ -1,10 +1,11 @@
 /** 발행용 프로필(profile-post) 로그인 워밍업 — 사용자가 직접 로그인 */
 const { chromium } = require('playwright');
 const path = require('path');
-const config = require('./config.json');
+const { projectPath, loadConfig } = require('./lib/paths');
+const config = loadConfig();
 
 (async () => {
-  const context = await chromium.launchPersistentContext(path.join(__dirname, config.postProfileDir), {
+  const context = await chromium.launchPersistentContext(projectPath(config.postProfileDir), {
     channel: 'chrome', headless: false,
     viewport: { width: 1400, height: 900 },
     args: ['--disable-blink-features=AutomationControlled'],
