@@ -101,7 +101,7 @@
       <div><span>8</span><span>(맥 선택) 어사이드 브라우저와 예약 발행</span></div>
       <div><span>9</span><span>막혔을 때 · 꼭 지킬 것</span></div>
     </div>
-    <p class="meta">2026년 12월 3일 개정 · 플러그인 저장소 chany-studio/naver-blog-agent(비공개) · 웹 설명서는 저장소 docs/manual/index.html · 문의는 담당자에게</p>
+    <p class="meta">2026년 12월 3일 개정 · 플러그인 저장소 chany-studio/naver-blog-agent(공개) · 웹 설명서는 저장소 docs/manual/index.html · 문의는 담당자에게</p>
   </div>
 </section>
 
@@ -112,7 +112,7 @@
   <div class="two">
     <div class="path main">
       <h4>방법 A · 플러그인으로 설치 (권장)</h4>
-      <p>Claude Code 안에 플러그인으로 깔아요. 새 버전이 나오면 명령 한 줄로 업데이트돼요. <b>GitHub 계정과 담당자의 초대</b>가 필요해요.</p>
+      <p>Claude Code 안에 플러그인으로 깔아요. 새 버전이 나오면 명령 한 줄로 업데이트돼요. 공개 저장소라 <b>GitHub 계정이나 초대 없이</b> 바로 설치돼요.</p>
       <div class="route"><span>1 준비물</span><span>2 Claude Code</span><span>3 작업 폴더</span><span>4 플러그인</span><span>5 처음 준비</span></div>
     </div>
     <div class="path">
@@ -124,8 +124,8 @@
   <h3>어느 쪽을 고를까요?</h3>
   <table>
     <tr><th style="width:34%">이런 분이라면</th><th>추천</th></tr>
-    <tr><td>GitHub 초대를 받을 수 있어요</td><td><b>방법 A</b> — 업데이트가 가장 쉬워요.</td></tr>
-    <tr><td>GitHub가 어렵거나 계정이 없어요</td><td><b>방법 B</b> — 담당자에게 압축 파일을 받으세요.</td></tr>
+    <tr><td>대부분의 경우</td><td><b>방법 A</b> — 설치·업데이트가 가장 쉬워요.</td></tr>
+    <tr><td>회사 망에서 GitHub 접속이 막혀 있어요</td><td><b>방법 B</b> — 담당자에게 압축 파일을 받으세요.</td></tr>
     <tr><td>어사이드로 예약 발행까지 쓰고 싶어요 (맥)</td><td>A·B 둘 다 돼요. 설치 뒤 <b>8장</b>을 이어서 하세요.</td></tr>
   </table>
   <div class="box note"><b class="t">어느 방법이든 공통</b>1장(준비물·Node.js)과 2장(Claude Code 설치)은 꼭 먼저 해요. 매일 쓰는 법(6장), 주제·카테고리 바꾸기(7장)도 같아요. 방법 B에서는 <code>/naver-blog-agent:start</code> 대신 그냥 <code>시작</code>이라고 쓰는 것만 달라요.</div>
@@ -135,13 +135,12 @@
 <!-- 2. 준비물 -->
 <section class="page">
   <h2><span class="num">1</span>설치 전에 준비할 것</h2>
-  <p class="lead">아래 여섯 가지를 먼저 확인해 주세요. 하나라도 없으면 중간에 막혀요.</p>
+  <p class="lead">아래 다섯 가지를 먼저 확인해 주세요. 하나라도 없으면 중간에 막혀요.</p>
   <ul class="check">
     <li><b>Claude 유료 구독 계정</b> — Claude Code를 쓰려면 유료 요금제가 필요해요. claude.ai에서 가입해 주세요.</li>
     <li><b>Node.js (LTS 버전)</b> — 블로그에 글을 넣는 프로그램이 이걸로 돌아가요. nodejs.org 첫 화면의 <b>LTS</b> 버튼으로 받아 설치하면 돼요.</li>
     <li><b>Google Chrome</b> — 글을 넣을 때 크롬 창이 열려요.</li>
     <li><b>네이버 계정</b> — 글을 저장할 블로그가 연결된 본인 계정이요.</li>
-    <li><b>GitHub 계정</b> — 플러그인이 비공개 저장소에 있어요. GitHub(github.com)에 가입한 뒤 <b>담당자에게 아이디를 알려 초대를 받고, 메일로 온 초대를 수락</b>해 주세요.</li>
     <li><b>(맥이고 원하면) 어사이드 앱</b> — 크롬 대신 어사이드 AI 브라우저로 글을 넣고 싶을 때만 필요해요. 8장을 보세요.</li>
   </ul>
 
@@ -244,7 +243,7 @@
   <h3>잘 깔렸는지 확인</h3>
   <p>Claude 입력창에 <code>/naver</code>까지만 쳐 보세요. <code>/naver-blog-agent:setup</code>(처음 준비) · <code>:start</code>(오늘 글 5편) · <code>:collect</code>(자료만 모으기)가 보이면 성공이에요.</p>
 
-  <div class="box warn"><b class="t">①에서 저장소를 찾을 수 없다고 나와요</b>저장소가 비공개라서 그래요. ① GitHub 초대 메일을 수락했는지, ② 이 컴퓨터에서 그 GitHub 계정으로 로그인돼 있는지 확인해 주세요. 잘 모르겠으면 이 화면을 캡처해서 담당자에게 보내 주세요.</div>
+  <div class="box warn"><b class="t">①에서 저장소를 찾을 수 없다고 나와요</b>주소에 오타가 없는지 확인하고, 인터넷 연결을 확인해 주세요. 회사 망에서 GitHub 접속이 막혀 있으면 방법 B(폴더로 설치)를 쓰세요. 잘 모르겠으면 이 화면을 캡처해서 담당자에게 보내 주세요.</div>
   <div class="box stop"><b class="t">짧은 이름이나 GitHub 주소로만</b><code>chany-studio/naver-blog-agent</code> 또는 <code>https://github.com/chany-studio/naver-blog-agent</code> 형태로만 등록하세요. 다른 사람에게 받은 폴더 경로로 등록하면 그 사람의 로그인 정보까지 복사될 수 있어요.</div>
 </section>
 

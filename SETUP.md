@@ -12,7 +12,8 @@
 2. **Node.js 18 이상** — https://nodejs.org
 3. **Google Chrome**
 4. **본인 네이버 계정** — 발행할 블로그가 연결된 계정
-5. **GitHub 계정과 저장소 초대** — 플러그인 저장소(`chany-studio/naver-blog-agent`)는 비공개입니다. 담당자에게 GitHub 초대를 받아 수락해야 설치할 수 있습니다.
+
+플러그인 저장소(`chany-studio/naver-blog-agent`)는 공개 저장소라 GitHub 계정이나 초대 없이 설치할 수 있습니다.
 
 ### 설치
 
