@@ -6,7 +6,7 @@
 ## `시작` 명령 (지침 §10)
 
 사용자가 `시작`이라고 입력하면 아래 파이프라인을 자동 실행한다.
-발행·예약발행 버튼은 절대 누르지 않는다. 종료 지점은 임시저장이다.
+기본은 발행·예약발행 버튼을 누르지 않고 임시저장에서 끝난다. `config.json`의 `saveMode`가 `schedule`이면 검수 PASS 글을 `publishTimes` 시각에 예약 발행, `publish`면 즉시 발행한다 (어사이드 입력 전용, 지침 §10).
 
 ### 두 가지 발동 모드
 
@@ -25,7 +25,7 @@
 3. **집필 (병렬 5명)**: `blog-writer` 서브에이전트 5명 동시 투입 — 각자 배정 1건 → `drafts/<날짜>/N.json`
 4. **검수 (병렬 5명·교차)**: `blog-auditor` 서브에이전트 5명 — 집필자와 분리, FAIL은 원 집필자에게 SendMessage로 반려 → 수정 → 재검수 (PASS까지 반복)
 5. **전체 분산 검사 (직렬)**: 5개가 전부 PASS여도 오케스트레이터가 제목 형식 분산 상한과 유형 구성을 확인한다 (`agents/blog-auditor.md` 마지막 절). 초과하면 해당 글을 다시 쓴다.
-6. **입력 (직렬)**: PASS 원고만 순차 실행 → 임시저장. `config.json`의 `inputMethod`가 `aside`면 `node aside_save.js drafts/<날짜>/N.json`(어사이드 브라우저), 아니면 `node write_post.js drafts/<날짜>/N.json --save`(크롬 직접)
+6. **입력 (직렬)**: PASS 원고만 순차 실행 → `saveMode`에 따라 임시저장 / 예약 발행 / 즉시 발행. `config.json`의 `inputMethod`가 `aside`면 `node aside_save.js drafts/<날짜>/N.json`(어사이드 브라우저), 아니면 `node write_post.js drafts/<날짜>/N.json --save`(크롬 직접)
 7. **완료 보고**: 5개 제목·유형 구성·메인 키워드·주제 근거·출처·중복검사·제목 형식 분산 수치·말버릇 횟수·컴포넌트 수치·저장 성공 여부
 
 ## 필수 규칙
@@ -50,6 +50,6 @@
 - `agents/blog-planner.md`, `agents/blog-writer.md`, `agents/blog-auditor.md` — 서브에이전트 정의
 - `commands/` — 슬래시 명령 (`/naver-blog-agent:start`, `:setup`, `:collect`)
 - `.claude-plugin/` — 플러그인 매니페스트
-- `config.json` — 블로그 ID·브랜드 문구·유형 배분(`postTypeMix`)·말버릇(`voiceHabits`)·트렌드 카테고리(`trendCategories`)·프로필 파일(`profileFile`) (팀원별로 수정)
+- `config.json` — 블로그 ID·브랜드 문구·유형 배분(`postTypeMix`)·말버릇(`voiceHabits`)·트렌드 카테고리(`trendCategories`)·프로필 파일(`profileFile`)·끝나는 지점(`saveMode`·`publishTimes`)·발행 카테고리(`publishCategory`)·네이버 주제(`naverTopic`) (팀원별로 수정)
 - `blog-profile.md` — 블로그 프로필: 주제·독자·화자·소재·출처 기준 (팀원별, 커밋 안 함). 없으면 `profiles/1분10년.md`를 쓴다. 양식은 `profiles/_양식.md`
 - `skills/naver-blog-guideline/` — 운영지침 스킬 (`SKILL.md` 진입점 + `guideline.md` 전문)

@@ -12,6 +12,7 @@
 2. **Node.js 18 이상** — https://nodejs.org
 3. **Google Chrome**
 4. **본인 네이버 계정** — 발행할 블로그가 연결된 계정
+5. **GitHub 계정과 저장소 초대** — 플러그인 저장소(`chany-studio/naver-blog-agent`)는 비공개입니다. 담당자에게 GitHub 초대를 받아 수락해야 설치할 수 있습니다.
 
 ### 설치
 
@@ -24,7 +25,7 @@ mkdir ~/my-blog && cd ~/my-blog && claude
 Claude Code 안에서 마켓플레이스를 추가하고 플러그인을 설치합니다.
 
 ```
-/plugin marketplace add junphoto1008-tech/naver-blog-agent
+/plugin marketplace add chany-studio/naver-blog-agent
 /plugin install naver-blog-agent
 ```
 
@@ -62,7 +63,7 @@ Claude Code 안에서 마켓플레이스를 추가하고 플러그인을 설치�
 플러그인을 쓰지 않고 폴더를 통째로 받아 쓰는 방식입니다. 비개발자 팀원용 실행 파일(`1_INSTALL`, `2_LOGIN`, `3_START`)이 들어 있습니다.
 
 ```bash
-git clone https://github.com/junphoto1008-tech/naver-blog-agent.git ~/naver-blog-agent
+git clone https://github.com/chany-studio/naver-blog-agent.git ~/naver-blog-agent
 cd ~/naver-blog-agent
 npm install
 npx playwright install chromium
@@ -84,6 +85,10 @@ cp config.example.json config.json
 | `postTypeMix` | 하루 글 유형 배분 (기본 홈판형 3 · 검색형 1 · 이슈성 1) |
 | `voiceHabits` | 자주 쓰는 말버릇 — 글에 개인 특색을 넣는 데 씁니다 |
 | `inputMethod` | 입력 방식 — `playwright`(기본, 크롬 직접) 또는 `aside`(어사이드 브라우저, 맥) |
+| `saveMode` | 끝나는 지점 — `draft-only`(기본, 임시저장) · `schedule`(예약 발행, 어사이드 전용) · `publish`(즉시 발행, 어사이드 전용) |
+| `publishTimes` | 예약 발행 시각. N번 글이 N번째 시각에 올라갑니다 (기본 09:00·12:00·15:00·18:00·21:00) |
+| `publishCategory` | 발행할 블로그 카테고리. "상위 > 하위" 형태 (예: `"(주)LALA > AI임직원교육"`). 비우면 블로그 기본 카테고리 |
+| `naverTopic` | 네이버 주제 (예: `"건강·의학"`, `"요리·레시피"`). 비우면 블로그 기본 주제 |
 | `profileFile` | 블로그 프로필 파일 (기본 `blog-profile.md`) — 주제·독자·화자·출처 기준 |
 | `trendCategories` | 트렌드를 받을 크리에이터 어드바이저 카테고리 (예: `["요리·레시피"]`) |
 
