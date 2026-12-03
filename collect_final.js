@@ -7,8 +7,11 @@ const config = loadConfig();
 const CHANNEL_ID = requireField(config, 'collectChannelId');
 ensureDirs();
 const today = new Date().toISOString().slice(0, 10);
-// 지침 관련 주제: 건강·의학 중심 + 요리·레시피(음식 반전 소재)
-const TARGET_CATEGORIES = ['건강·의학', '요리·레시피'];
+// 트렌드를 받을 크리에이터 어드바이저 카테고리 — 블로그 프로필 §5와 같게 config.trendCategories에 둔다.
+// 값이 없으면 1분 10년 기본값(건강·의학 중심 + 요리·레시피)을 쓴다.
+const TARGET_CATEGORIES = Array.isArray(config.trendCategories) && config.trendCategories.length
+  ? config.trendCategories
+  : ['건강·의학', '요리·레시피'];
 
 (async () => {
   const context = await chromium.launchPersistentContext(projectPath('profile'), {
@@ -49,8 +52,9 @@ const TARGET_CATEGORIES = ['건강·의학', '요리·레시피'];
   await page.screenshot({ path: path.join(DATA_DIR, `health-final-${today}.png`), fullPage: true });
   fs.writeFileSync(path.join(DATA_DIR, `api-health-final-${today}.json`), JSON.stringify(apiResponses, null, 2));
 
-  const hit = apiResponses.filter((r) => decodeURIComponent(r.url).includes('건강'));
-  console.log(`[완료] API ${apiResponses.length}건, 건강·의학 요청 ${hit.length}건`);
+  const firstWord = TARGET_CATEGORIES[0].split('·')[0];
+  const hit = apiResponses.filter((r) => decodeURIComponent(r.url).includes(firstWord));
+  console.log(`[완료] API ${apiResponses.length}건, ${TARGET_CATEGORIES[0]} 요청 ${hit.length}건`);
   await context.close();
   process.exit(0);
 })();

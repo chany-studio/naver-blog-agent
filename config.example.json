@@ -2,12 +2,18 @@
   "targetBlogId": "YOUR_TARGET_BLOG_ID",
   "collectChannelId": "YOUR_CHANNEL_ID",
   "styleBlogId": "YOUR_STYLE_BLOG_ID",
+  "profileFile": "blog-profile.md",
+  "trendCategories": [
+    "건강·의학",
+    "요리·레시피"
+  ],
   "brandName": "1분 10년",
   "greeting": "안녕하세요. 1분 10년 입니다.",
   "copyright": "© 1분 10년",
   "disclaimer": "※ 본 콘텐츠는 정보 제공 목적이며, 의료 진단·치료를 대체하지 않습니다",
   "dailyPostCount": 5,
   "saveMode": "draft-only",
+  "inputMethod": "playwright",
   "postProfileDir": "profile-post",
   "postTypeMix": {
     "homefeed": 3,

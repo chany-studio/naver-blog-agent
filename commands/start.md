@@ -10,6 +10,8 @@ description: 오늘 글 5개 자동 생성 — 수집·기획·집필·교차검
 
 `Skill("naver-blog-guideline")`을 먼저 호출해 운영지침 전문을 읽는다. 이전 대화의 기억이나 축약본으로 시작하지 않는다.
 
+블로그 프로필도 읽는다: 작업 폴더의 `config.json` `profileFile`(기본 `blog-profile.md`), 없으면 `${CLAUDE_PLUGIN_ROOT}/profiles/1분10년.md`. 주제·독자·화자·소재·검증 기준은 프로필을 따르고, 서브에이전트를 띄울 때 프로필 파일 경로를 프롬프트에 넣어 준다.
+
 작업 폴더에 `config.json`이 없으면 여기서 멈추고 `/naver-blog-agent:setup`을 먼저 돌리라고 안내한다.
 
 ## 절대 규칙
@@ -70,9 +72,14 @@ FAIL이 나오면 해당 원고를 다시 쓰게 하고 재검수한다. PASS가
 
 PASS된 원고만 하나씩 순서대로 넣는다. 병렬로 돌리지 않는다.
 
-```bash
-NAVER_BLOG_DIR="$(pwd)" node "${CLAUDE_PLUGIN_ROOT}/write_post.js" drafts/<오늘날짜>/N.json --save
-```
+`config.json`의 `inputMethod`로 입력 방식을 고른다. 값이 없으면 `playwright`로 본다.
+
+| `inputMethod` | 방식 | 명령 |
+|---|---|---|
+| `playwright` (기본) | 크롬을 직접 띄워 입력 (윈도우·맥) | `NAVER_BLOG_DIR="$(pwd)" node "${CLAUDE_PLUGIN_ROOT}/write_post.js" drafts/<오늘날짜>/N.json --save` |
+| `aside` | 어사이드 브라우저가 입력 (맥, 어사이드 앱 필요) | `NAVER_BLOG_DIR="$(pwd)" node "${CLAUDE_PLUGIN_ROOT}/aside_save.js" drafts/<오늘날짜>/N.json` |
+
+`aside` 방식은 글 1편에 몇 분씩 걸리니 Bash 시간 제한을 넉넉히(최대 10분) 주거나 백그라운드로 돌린다. 끝나면 화면에 나온 어사이드 보고에서 **"임시저장이 완료"와 저장 글 수 증가**를 확인한다. 보고에 "로그인 필요"가 나오면 멈추고 사용자에게 어사이드 앱에서 네이버 로그인을 부탁한다.
 
 에디터 오류가 나면 전체를 종료하지 말고, 이미 저장된 글은 건드리지 않은 채 원인을 진단하고 남은 글부터 이어간다. 같은 오류가 반복되거나 기존 임시저장 글이 위험해질 때만 멈추고 보고한다.
 

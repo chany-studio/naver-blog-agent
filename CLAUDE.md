@@ -1,7 +1,7 @@
 # 네이버 블로그 포스팅 자동화 에이전트
 
-"1분 10년" 컨셉(아들 화자, 50~70대 부모님 건강) 네이버 블로그 자동화 프로젝트.
-최상위 기준은 `skills/naver-blog-guideline/guideline.md`이며, 지침과 이 문서가 충돌하면 지침을 따른다.
+네이버 블로그 자동화 프로젝트. 기본 컨셉은 "1분 10년"(아들 화자, 50~70대 부모님 건강)이고, 주제·독자·화자·출처 기준은 블로그 프로필(`blog-profile.md`)로 사람마다 바꿀 수 있다.
+최상위 기준은 `skills/naver-blog-guideline/guideline.md`이며, 지침과 이 문서가 충돌하면 지침을 따른다. 분야 설정은 블로그 프로필이 지침보다 우선한다 (지침 §0).
 
 ## `시작` 명령 (지침 §10)
 
@@ -25,7 +25,7 @@
 3. **집필 (병렬 5명)**: `blog-writer` 서브에이전트 5명 동시 투입 — 각자 배정 1건 → `drafts/<날짜>/N.json`
 4. **검수 (병렬 5명·교차)**: `blog-auditor` 서브에이전트 5명 — 집필자와 분리, FAIL은 원 집필자에게 SendMessage로 반려 → 수정 → 재검수 (PASS까지 반복)
 5. **전체 분산 검사 (직렬)**: 5개가 전부 PASS여도 오케스트레이터가 제목 형식 분산 상한과 유형 구성을 확인한다 (`agents/blog-auditor.md` 마지막 절). 초과하면 해당 글을 다시 쓴다.
-6. **입력 (직렬)**: PASS 원고만 `node write_post.js drafts/<날짜>/N.json --save` 순차 실행 → 임시저장
+6. **입력 (직렬)**: PASS 원고만 순차 실행 → 임시저장. `config.json`의 `inputMethod`가 `aside`면 `node aside_save.js drafts/<날짜>/N.json`(어사이드 브라우저), 아니면 `node write_post.js drafts/<날짜>/N.json --save`(크롬 직접)
 7. **완료 보고**: 5개 제목·유형 구성·메인 키워드·주제 근거·출처·중복검사·제목 형식 분산 수치·말버릇 횟수·컴포넌트 수치·저장 성공 여부
 
 ## 필수 규칙
@@ -45,9 +45,11 @@
 - `fetch_rss.js` — RSS로 최근 발행 글 목록 수집 (`fetch_posts.js`의 선행 단계)
 - `fetch_posts.js` — 스타일 블로그 본문 말뭉치 수집
 - `write_post.js` — 스마트에디터 자동 입력 + 임시저장 (원고 JSON 형식은 파일 상단 주석)
+- `aside_save.js` — 같은 원고를 어사이드 브라우저에 넘겨 입력 + 임시저장 (`inputMethod: "aside"`, 맥 전용, 진행 기록은 `data/aside-*.log`)
 - `login_post_profile.js` — 발행용 프로필 최초 로그인
 - `agents/blog-planner.md`, `agents/blog-writer.md`, `agents/blog-auditor.md` — 서브에이전트 정의
 - `commands/` — 슬래시 명령 (`/naver-blog-agent:start`, `:setup`, `:collect`)
 - `.claude-plugin/` — 플러그인 매니페스트
-- `config.json` — 블로그 ID·브랜드 문구·유형 배분(`postTypeMix`)·말버릇(`voiceHabits`) (팀원별로 수정)
+- `config.json` — 블로그 ID·브랜드 문구·유형 배분(`postTypeMix`)·말버릇(`voiceHabits`)·트렌드 카테고리(`trendCategories`)·프로필 파일(`profileFile`) (팀원별로 수정)
+- `blog-profile.md` — 블로그 프로필: 주제·독자·화자·소재·출처 기준 (팀원별, 커밋 안 함). 없으면 `profiles/1분10년.md`를 쓴다. 양식은 `profiles/_양식.md`
 - `skills/naver-blog-guideline/` — 운영지침 스킬 (`SKILL.md` 진입점 + `guideline.md` 전문)

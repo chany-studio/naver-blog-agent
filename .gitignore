@@ -13,3 +13,6 @@ node_modules/
 package-lock.json
 dev/
 config.json
+
+# 개인 블로그 프로필 (주제·독자·화자 설정)
+blog-profile.md
