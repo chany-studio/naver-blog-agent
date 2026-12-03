@@ -234,22 +234,18 @@
   <p class="lead">my-blog 폴더에서 Claude Code가 열린 상태에서, <b>Claude 입력창</b>에 아래 두 줄을 한 줄씩 넣고 엔터를 눌러요. (터미널이 아니라 Claude 입력창이에요.)</p>
 
   <h3>① 플러그인 가게(마켓플레이스) 등록</h3>
-  <div class="cmd"><span class="lbl">Claude 입력창</span>/plugin marketplace add chany-studio/naver-blog-agent</div>
+  <div class="cmd"><span class="lbl">Claude 입력창 · 짧은 이름으로</span>/plugin marketplace add chany-studio/naver-blog-agent</div>
+  <p class="small" style="margin-top:-4pt">또는 <b>GitHub 주소</b>로 등록해도 돼요 (둘 중 하나만). 브라우저 주소창의 주소를 그대로 붙여 넣어도 되고, 끝에 .git이 있어도 돼요.</p>
+  <div class="cmd"><span class="lbl">Claude 입력창 · GitHub 주소로</span>/plugin marketplace add https://github.com/chany-studio/naver-blog-agent.git</div>
   <h3>② 플러그인 설치</h3>
   <div class="cmd"><span class="lbl">Claude 입력창</span>/plugin install naver-blog-agent@naver-blog-marketplace</div>
   <p>설치를 묻는 화면이 나오면 화살표 키로 고르고 엔터를 누르세요. 끝나면 Claude Code를 한 번 껐다가(<code>/exit</code>) 다시 열어 주세요(<code>claude</code>).</p>
 
   <h3>잘 깔렸는지 확인</h3>
-  <p>Claude 입력창에 <code>/naver</code>까지만 쳐 보세요. 아래 세 명령이 목록에 보이면 성공이에요.</p>
-  <table>
-    <tr><th style="width:42%">명령</th><th>하는 일</th></tr>
-    <tr><td><code>/naver-blog-agent:setup</code></td><td>처음 한 번 준비 (다음 장)</td></tr>
-    <tr><td><code>/naver-blog-agent:start</code></td><td>오늘 글 5편 만들어 임시저장</td></tr>
-    <tr><td><code>/naver-blog-agent:collect</code></td><td>자료(트렌드·최근 글)만 모으기</td></tr>
-  </table>
+  <p>Claude 입력창에 <code>/naver</code>까지만 쳐 보세요. <code>/naver-blog-agent:setup</code>(처음 준비) · <code>:start</code>(오늘 글 5편) · <code>:collect</code>(자료만 모으기)가 보이면 성공이에요.</p>
 
   <div class="box warn"><b class="t">①에서 저장소를 찾을 수 없다고 나와요</b>저장소가 비공개라서 그래요. ① GitHub 초대 메일을 수락했는지, ② 이 컴퓨터에서 그 GitHub 계정으로 로그인돼 있는지 확인해 주세요. 잘 모르겠으면 이 화면을 캡처해서 담당자에게 보내 주세요.</div>
-  <div class="box stop"><b class="t">주소는 꼭 위와 똑같이</b><code>chany-studio/naver-blog-agent</code> 형태로만 등록하세요. 다른 사람에게 받은 폴더 경로로 등록하면 그 사람의 로그인 정보까지 복사될 수 있어요.</div>
+  <div class="box stop"><b class="t">짧은 이름이나 GitHub 주소로만</b><code>chany-studio/naver-blog-agent</code> 또는 <code>https://github.com/chany-studio/naver-blog-agent</code> 형태로만 등록하세요. 다른 사람에게 받은 폴더 경로로 등록하면 그 사람의 로그인 정보까지 복사될 수 있어요.</div>
 </section>
 
 <!-- 4-B. 폴더로 설치 -->

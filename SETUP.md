@@ -26,10 +26,17 @@ Claude Code 안에서 마켓플레이스를 추가하고 플러그인을 설치�
 
 ```
 /plugin marketplace add chany-studio/naver-blog-agent
-/plugin install naver-blog-agent
+/plugin install naver-blog-agent@naver-blog-marketplace
 ```
 
-> **주의**: 반드시 위처럼 `owner/repo` 형태로 추가하세요.
+마켓플레이스 등록은 **GitHub 주소**로 해도 됩니다. 아래 둘 다 같은 결과입니다 (브라우저 주소창의 주소를 그대로 붙여 넣어도 됩니다).
+
+```
+/plugin marketplace add https://github.com/chany-studio/naver-blog-agent.git
+/plugin marketplace add https://github.com/chany-studio/naver-blog-agent
+```
+
+> **주의**: 반드시 위처럼 `owner/repo` 형태나 GitHub 주소로 추가하세요.
 > 로컬 폴더 경로(`/plugin marketplace add ./naver-blog-agent`)로 추가하면 그 폴더의 `config.json`과 `profile-post/` 로그인 세션까지 플러그인 캐시로 복사됩니다.
 
 설치가 끝나면 최초 1회 준비를 돌립니다.
