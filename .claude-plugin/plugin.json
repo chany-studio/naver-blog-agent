@@ -1,7 +1,7 @@
 {
   "name": "naver-blog-agent",
   "description": "네이버 블로그 홈판형 포스팅 자동화. 트렌드 수집부터 주제 선정·집필·교차검수·스마트에디터 임시저장까지 한 번에 진행합니다. 발행 버튼은 누르지 않습니다.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "author": { "name": "naver-blog-agent" },
   "license": "MIT",
   "keywords": ["naver", "blog", "korean", "content", "automation", "playwright", "블로그", "자동화"]

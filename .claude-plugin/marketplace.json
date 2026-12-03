@@ -3,14 +3,14 @@
   "owner": { "name": "naver-blog-agent" },
   "metadata": {
     "description": "네이버 블로그 자동화 플러그인",
-    "version": "2.1.0"
+    "version": "2.1.1"
   },
   "plugins": [
     {
       "name": "naver-blog-agent",
       "source": "./",
       "description": "네이버 블로그 홈판형 포스팅 자동화 — 수집·기획·집필·검수·임시저장",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "category": "content",
       "keywords": ["naver", "blog", "korean", "automation"]
     }
